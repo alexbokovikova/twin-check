@@ -51,18 +51,29 @@ function field(key, label, prefix) {
   return wrapper;
 }
 
-for (const side of ['a', 'b']) {
+const listeners = [
+  {
+    side: 'a', name: 'You',
+    sections: [['card', 'What Wrapped says about your twin'], ['about', 'Your details']],
+  },
+  {
+    side: 'b', name: 'Possible twin',
+    sections: [['about', 'Their details'], ['card', 'What Wrapped says about their twin']],
+  },
+];
+
+for (const { side, name, sections } of listeners) {
   const article = element('article', `listener listener-${side}`);
   const heading = element('h3', 'listener-title');
-  const disc = element('span', 'disc', side.toUpperCase());
+  const disc = element('span', 'disc');
   disc.setAttribute('aria-hidden', 'true');
-  heading.append(disc, document.createTextNode(`Listener ${side.toUpperCase()}`));
+  heading.append(disc, document.createTextNode(name));
   article.append(heading);
 
-  for (const section of ['about', 'card']) {
+  for (const [index, [section, label]] of sections.entries()) {
     const panel = element('details', 'clue-panel');
-    panel.open = section === 'about';
-    panel.append(element('summary', '', section === 'about' ? 'About this listener' : 'What their Wrapped says about their twin'));
+    panel.open = index === 0;
+    panel.append(element('summary', '', label));
     const inputs = element('div', 'fields');
     const extra = section === 'about' ? { key: 'songs', label: 'Top songs' } : { key: 'gift', label: 'Gift track from the twin' };
     for (const { key, label } of [...fields, extra]) inputs.append(field(key, label, `${side}.${section}`));
@@ -92,8 +103,8 @@ function getProfile(side, data) {
 
 const verdicts = {
   strong: ['Strong lead', 'Several clues line up in both directions. You might have found your twin.'],
-  possible: ['Possible match', 'Some clues line up. Add details from the other listener’s card to see what matches both ways.'],
-  sparse: ['Too few clues', 'Try adding an age, city, or zodiac sign to both a Wrapped card and the other listener’s details.'],
+  possible: ['Possible match', 'Some clues line up. If you have their Wrapped card, add it and your own details to check the other direction.'],
+  sparse: ['Too few clues', 'Start with a few clues from your Wrapped card and the same details about your possible twin.'],
   conflict: ['Some clues disagree', 'Double-check the conflicting details against your Wrapped cards.'],
 };
 
@@ -110,7 +121,7 @@ function showResult() {
   const breakdown = element('div', 'breakdown');
   for (const [index, checks] of outcome.directions.entries()) {
     const column = element('div');
-    column.append(element('h3', '', index === 0 ? 'A’s Wrapped clues about B' : 'B’s Wrapped clues about A'));
+    column.append(element('h3', '', index === 0 ? 'Your Wrapped clues about them' : 'Their Wrapped clues about you'));
     if (!checks.length) column.append(element('p', '', 'No clues to compare yet.'));
     else {
       const list = element('ul');
