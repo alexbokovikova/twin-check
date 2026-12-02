@@ -53,33 +53,44 @@ function field(key, label, prefix) {
 
 const listeners = [
   {
-    side: 'a', name: 'You',
-    sections: [['card', 'What Wrapped says about your twin'], ['about', 'Your details']],
+    side: 'a',
+    title: 'Your Wrapped card',
+    hint: 'Copy the clues Spotify gave you about your twin.',
+    primary: 'card',
+    secondary: 'about',
+    optionalLabel: 'Your own details (optional)',
   },
   {
-    side: 'b', name: 'Possible twin',
-    sections: [['about', 'Their details'], ['card', 'What Wrapped says about their twin']],
+    side: 'b',
+    title: 'Possible twin',
+    hint: 'Enter what you know about the person you’re checking.',
+    primary: 'about',
+    secondary: 'card',
+    optionalLabel: 'Their Wrapped card (optional)',
   },
 ];
 
-for (const { side, name, sections } of listeners) {
+function clueFields(side, section) {
+  const inputs = element('div', 'fields');
+  const extra = section === 'about'
+    ? { key: 'songs', label: 'Top songs' }
+    : { key: 'gift', label: 'Gift track from the twin' };
+  for (const { key, label } of [...fields, extra]) inputs.append(field(key, label, `${side}.${section}`));
+  return inputs;
+}
+
+for (const { side, title, hint, primary, secondary, optionalLabel } of listeners) {
   const article = element('article', `listener listener-${side}`);
   const heading = element('h3', 'listener-title');
+  heading.id = `clues-${side}`;
+  article.setAttribute('aria-labelledby', heading.id);
   const disc = element('span', 'disc');
   disc.setAttribute('aria-hidden', 'true');
-  heading.append(disc, document.createTextNode(name));
-  article.append(heading);
+  heading.append(disc, document.createTextNode(title));
 
-  for (const [index, [section, label]] of sections.entries()) {
-    const panel = element('details', 'clue-panel');
-    panel.open = index === 0;
-    panel.append(element('summary', '', label));
-    const inputs = element('div', 'fields');
-    const extra = section === 'about' ? { key: 'songs', label: 'Top songs' } : { key: 'gift', label: 'Gift track from the twin' };
-    for (const { key, label } of [...fields, extra]) inputs.append(field(key, label, `${side}.${section}`));
-    panel.append(inputs);
-    article.append(panel);
-  }
+  const optional = element('details', 'clue-panel');
+  optional.append(element('summary', '', optionalLabel), clueFields(side, secondary));
+  article.append(heading, element('p', 'clue-hint', hint), clueFields(side, primary), optional);
   profiles.append(article);
 }
 
