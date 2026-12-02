@@ -55,14 +55,14 @@ const listeners = [
   {
     side: 'a',
     title: 'Your Wrapped card',
-    hint: 'Copy the clues Spotify gave you about your twin.',
+    hint: 'Enter what Wrapped says about your twin.',
     primary: 'card',
     secondary: 'about',
-    optionalLabel: 'Your own details (optional)',
+    optionalLabel: 'Your details (optional)',
   },
   {
     side: 'b',
-    title: 'Possible twin',
+    title: 'Possible twin’s details',
     hint: 'Enter what you know about the person you’re checking.',
     primary: 'about',
     secondary: 'card',
