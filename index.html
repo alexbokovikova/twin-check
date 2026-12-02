@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; form-action 'none'; base-uri 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eae8ff">
+  <meta name="description" content="Could they be your Wrapped Audio Twin? Compare two sets of clues and see what lines up.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Twin Check · A Wrapped Audio Twin clue checker">
+  <meta property="og:description" content="Two listeners. One little mystery. Compare your Wrapped clues.">
+  <meta property="og:url" content="https://alexbokovikova.github.io/twin-check/">
+  <meta property="og:image" content="https://alexbokovikova.github.io/twin-check/share.png">
+  <meta property="og:image:alt" content="Twin Check with two vinyl records and the words Could it be you?">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>Twin Check · A Wrapped Audio Twin clue checker</title>
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./match.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <div class="shell">
+    <header class="masthead">
+      <a href="./" class="brand"><img src="./icon.svg" width="30" height="30" alt=""> Twin Check</a>
+      <a class="quiet-button share" data-share target="_blank" rel="noopener noreferrer" href="https://x.com/intent/tweet">Share on X <span class="sr-only">(opens a new tab)</span></a>
+    </header>
+    <main>
+      <section class="hero" aria-labelledby="title">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="star" aria-hidden="true">✦</span> A WRAPPED AUDIO TWIN CLUE CHECKER</p>
+          <h1 id="title">Could it<br>be <em>you?</em></h1>
+          <p>Somewhere out there is your Spotify Wrapped Audio Twin. Got a hunch? Compare your clues and see what lines up.</p>
+        </div>
+        <div class="art" aria-hidden="true">
+          <div class="sleeve sleeve-a"><div class="vinyl"><span>side a</span></div></div>
+          <div class="sleeve sleeve-b"><div class="vinyl"><span>side b</span></div></div>
+          <span class="spark spark-a">✦</span><span class="spark spark-b">✦</span><span class="spark spark-c">✧</span>
+        </div>
+      </section>
+      <section class="checker" aria-labelledby="checker-title">
+        <div class="section-intro">
+          <div>
+            <h2 id="checker-title">Compare your clues</h2>
+            <p id="form-hint">Use the details from around Wrapped's release. Any field can be left blank.</p>
+          </div>
+          <button class="quiet-button example" id="example" type="button">Try an example <span aria-hidden="true">✦</span></button>
+        </div>
+        <noscript><p>Turn on JavaScript to compare your clues in this browser.</p></noscript>
+        <form id="checker" aria-describedby="form-hint" autocomplete="off">
+          <div id="profiles" class="profiles"></div>
+          <div class="actions">
+            <button class="compare" type="submit">Check for a match <span aria-hidden="true">✦</span></button>
+            <button class="clear" type="reset">Clear clues</button>
+          </div>
+        </form>
+        <section class="result" id="result" aria-labelledby="result-title" hidden></section>
+      </section>
+    </main>
+    <footer>
+      <p>Your clues stay in this tab. Twin Check is an unofficial fan tool.</p>
+      <a href="https://newsroom.spotify.com/2026-12-02/wrapped-audio-twin/">About Audio Twin</a>
+    </footer>
+  </div>
+</body>
+</html>
